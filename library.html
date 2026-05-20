@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAMEPROFI | Бібліотека</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .empty-library {
+            text-align: center;
+            padding: 80px 20px;
+            color: #8b949e;
+        }
+        .empty-library .empty-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        .empty-library h3 {
+            font-size: 22px;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+        .empty-library p {
+            margin-bottom: 25px;
+        }
+        .progress-bar-wrap {
+            background: var(--glass);
+            height: 4px;
+            border-radius: 2px;
+            margin: 10px 0;
+        }
+        .progress-bar-fill {
+            background: var(--accent);
+            height: 100%;
+            border-radius: 2px;
+            transition: width 0.5s ease;
+        }
+        .library-stats {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .lib-stat-box {
+            background: var(--bg-card);
+            border: 1px solid var(--glass);
+            border-radius: 10px;
+            padding: 15px 25px;
+            text-align: center;
+        }
+        .lib-stat-box .num {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--accent);
+        }
+        .lib-stat-box .label {
+            font-size: 11px;
+            color: #8b949e;
+            margin-top: 4px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-flex">
+            <div class="logo-area" onclick="window.location.href='index.html'">
+                <div class="logo-icon">G</div>
+                <span>GAMEPROFI</span>
+            </div>
+
+            <nav class="nav-menu">
+                <a onclick="window.location.href='index.html'">Магазин</a>
+                <a class="active">Бібліотека</a>
+                <a onclick="window.location.href='index.html'">Трофеї</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="user-wallet">
+                    <span id="wallet-balance">—</span>₴
+                </div>
+                <button class="btn-login" onclick="window.location.href='login.html'">УВІЙТИ</button>
+                <button class="btn-neon" onclick="alert('Завантаження...')">DOWNLOAD</button>
+                <button class="burger-btn" id="burgerBtn" onclick="toggleMobileMenu()" aria-label="Меню">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-wallet">💰 Баланс: <span id="mobile-balance-menu">—</span>₴</div>
+        <a onclick="window.location.href='index.html'">🏪 Магазин</a>
+        <a class="active">📚 Бібліотека</a>
+        <a onclick="window.location.href='index.html'">🏆 Трофеї</a>
+        <a onclick="toggleMobileMenu(); filterLibrary('all')">🎮 Всі ігри</a>
+        <a onclick="toggleMobileMenu(); filterLibrary('action')">🔫 Шутери</a>
+        <a onclick="toggleMobileMenu(); filterLibrary('rpg')">🎭 RPG</a>
+        <a onclick="toggleMobileMenu(); filterLibrary('racing')">🏎️ Гонки</a>
+        <a onclick="toggleMobileMenu(); filterLibrary('survival')">🌲 Виживання</a>
+        <a onclick="toggleMobileMenu(); filterLibrary('horror')">👻 Жахи</a>
+        <div class="mobile-actions">
+            <button class="btn-neon" onclick="window.location.href='login.html'">УВІЙТИ</button>
+        </div>
+    </div>
+
+    <main class="container main-layout">
+        <aside class="sidebar">
+            <div class="sidebar-box">
+                <h4>КАТЕГОРІЇ</h4>
+                <ul>
+                    <li onclick="filterLibrary('all')">🎮 Всі ігри</li>
+                    <li onclick="filterLibrary('action')">🔫 Шутери</li>
+                    <li onclick="filterLibrary('rpg')">🎭 RPG</li>
+                    <li onclick="filterLibrary('racing')">🏎️ Гонки</li>
+                    <li onclick="filterLibrary('survival')">🌲 Виживання</li>
+                    <li onclick="filterLibrary('horror')">👻 Жахи</li>
+                </ul>
+            </div>
+            <div class="sidebar-box">
+                <h4>МОЯ СТАТИСТИКА</h4>
+                <div class="mini-stat">Ігор куплено: <b id="lib-count">0</b></div>
+                <div class="mini-stat">Мій рівень: <b id="user-level-display">1</b></div>
+                <div class="mini-stat">Трофеїв: <b id="trophy-count">0</b></div>
+            </div>
+        </aside>
+
+        <section class="content-area">
+            <h2 class="title-line">МОЯ БІБЛІОТЕКА</h2>
+
+            <div class="library-stats">
+                <div class="lib-stat-box">
+                    <div class="num" id="stat-total">0</div>
+                    <div class="label">ІГОР</div>
+                </div>
+                <div class="lib-stat-box">
+                    <div class="num" id="stat-level">1</div>
+                    <div class="label">РІВЕНЬ</div>
+                </div>
+                <div class="lib-stat-box">
+                    <div class="num" id="stat-trophies">0</div>
+                    <div class="label">ТРОФЕЇВ</div>
+                </div>
+            </div>
+
+            <div class="games-grid" id="library-games"></div>
+        </section>
+    </main>
+
+    <script>
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('open');
+            document.getElementById('burgerBtn').classList.toggle('open');
+        }
+
+        // Зчитуємо збережені дані з index.html через localStorage
+        let myLibrary = JSON.parse(localStorage.getItem('gp_library') || '[]');
+        let myTrophies = JSON.parse(localStorage.getItem('gp_trophies') || '[]');
+        let userLevel = parseInt(localStorage.getItem('gp_level') || '1');
+        let balance = parseInt(localStorage.getItem('gp_balance') || '5000');
+
+        document.getElementById('wallet-balance').innerText = balance;
+        const mobileBalMenu = document.getElementById('mobile-balance-menu');
+        if (mobileBalMenu) mobileBalMenu.innerText = balance;
+        document.getElementById('lib-count').innerText = myLibrary.length;
+        document.getElementById('user-level-display').innerText = userLevel;
+        document.getElementById('trophy-count').innerText = myTrophies.length;
+        document.getElementById('stat-total').innerText = myLibrary.length;
+        document.getElementById('stat-level').innerText = userLevel;
+        document.getElementById('stat-trophies').innerText = myTrophies.length;
+
+        function filterLibrary(cat) {
+            const list = cat === 'all'
+                ? myLibrary
+                : myLibrary.filter(g => g.cat === cat);
+            renderGrid(list);
+        }
+
+        function renderGrid(list) {
+            const el = document.getElementById('library-games');
+            if (!list.length) {
+                el.innerHTML = `
+                    <div class="empty-library" style="grid-column:1/-1">
+                        <div class="empty-icon">🎮</div>
+                        <h3>Бібліотека порожня</h3>
+                        <p>Купуйте ігри в магазині, і вони з'являться тут</p>
+                        <button class="btn-neon" onclick="window.location.href='index.html'">
+                            ПЕРЕЙТИ ДО МАГАЗИНУ
+                        </button>
+                    </div>`;
+                return;
+            }
+            el.innerHTML = '';
+            list.forEach(g => {
+                const progress = g.progress || Math.floor(Math.random() * 80 + 10);
+                el.innerHTML += `
+                    <div class="game-card">
+                        <div class="online-indicator">● ${g.online || '—'}</div>
+                        <img src="${g.img}" alt="${g.name}">
+                        <div class="game-info">
+                            <h3>${g.name}</h3>
+                            <div class="progress-bar-wrap">
+                                <div class="progress-bar-fill" style="width:${progress}%"></div>
+                            </div>
+                            <small style="color:#8b949e">Прогрес: ${progress}%</small>
+                            <button class="btn-neon" style="width:100%; margin-top:10px">ГРАТИ</button>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        renderGrid(myLibrary);
+    </script>
+</body>
+</html>

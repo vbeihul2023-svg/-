@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAMEPROFI | Gaming Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-flex">
+            <div class="logo-area" onclick="showPage('home')">
+                <div class="logo-icon">G</div>
+                <span>GAMEPROFI</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a id="nav-home" class="active" onclick="showPage('home')">Магазин</a>
+                <a id="nav-library" onclick="window.location.href='library.html'">Бібліотека</a>
+                <a id="nav-stats" onclick="showPage('stats')">Трофеї</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" id="gameSearch" placeholder="Пошук ігор..." oninput="searchGames()">
+                </div>
+                <div class="user-wallet">
+                    <span id="wallet-balance">5000</span>₴
+                </div>
+                <div class="platform-stats">
+                    <div class="stat-item">
+                        <span class="status online"></span>
+                        <span id="platform-online">0</span> В МЕРЕЖІ
+                    </div>
+                    <div class="stat-item">
+                        <span class="status" style="background: var(--accent)"></span>
+                        <span id="platform-ingame">0</span> ГРАЮТЬ
+                    </div>
+                </div>
+                <button class="btn-login" onclick="window.location.href='login.html'">УВІЙТИ</button>
+                <button class="btn-neon" onclick="alert('Завантаження...')">DOWNLOAD</button>
+                <button class="burger-btn" id="burgerBtn" onclick="toggleMobileMenu()" aria-label="Меню">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-wallet">💰 Баланс: <span id="mobile-balance">5000</span>₴</div>
+        <input type="text" id="mobileSearch" placeholder="🔍 Пошук ігор..." oninput="mobileSearchGames()"
+            style="background:var(--bg-card);border:1px solid var(--glass);color:#fff;padding:10px 14px;border-radius:8px;outline:none;font-size:14px;margin:8px 0">
+        <a id="mnav-home" class="active" onclick="closeMobileMenu(); showPage('home')">🏪 Магазин</a>
+        <a id="mnav-library" onclick="closeMobileMenu(); window.location.href='library.html'">📚 Бібліотека</a>
+        <a id="mnav-stats" onclick="closeMobileMenu(); showPage('stats')">🏆 Трофеї</a>
+        <a onclick="closeMobileMenu(); goToCategory('all','🔥 Популярне')">🔥 Популярне</a>
+        <a onclick="closeMobileMenu(); goToCategory('action','🔫 Шутери')">🔫 Шутери</a>
+        <a onclick="closeMobileMenu(); goToCategory('rpg','🎭 RPG')">🎭 RPG</a>
+        <a onclick="closeMobileMenu(); goToCategory('racing','🏎️ Гонки')">🏎️ Гонки</a>
+        <a onclick="closeMobileMenu(); goToCategory('survival','🌲 Виживання')">🌲 Виживання</a>
+        <a onclick="closeMobileMenu(); goToCategory('horror','👻 Жахи')">👻 Жахи</a>
+        <div class="mobile-actions">
+            <button class="btn-neon" onclick="window.location.href='login.html'">УВІЙТИ</button>
+            <button class="btn-neon" onclick="alert('Завантаження...')">DOWNLOAD</button>
+        </div>
+    </div>
+
+    <main class="container main-layout">
+        <aside class="sidebar">
+            <div class="sidebar-box">
+                <h4>КАТЕГОРІЇ</h4>
+                <ul>
+                    <li onclick="goToCategory('all', '🔥 Популярне')">🔥 Популярне</li>
+                    <li onclick="goToCategory('action', '🔫 Шутери')">🔫 Шутери</li>
+                    <li onclick="goToCategory('rpg', '🎭 RPG')">🎭 RPG</li>
+                    <li onclick="goToCategory('racing', '🏎️ Гонки')">🏎️ Гонки</li>
+                    <li onclick="goToCategory('survival', '🌲 Виживання')">🌲 Виживання</li>
+                    <li onclick="goToCategory('horror', '👻 Жахи')">👻 Жахи</li>
+                </ul>
+            </div>
+            <div class="sidebar-box">
+                <h4>ДРУЗІ ОНЛАЙН</h4>
+                <div id="friends-list"></div>
+            </div>
+            <div class="sidebar-box">
+                <h4>ЗАГАЛЬНА СТАТИСТИКА</h4>
+                <div class="mini-stat">Ігор в базі: <b id="total-games-count">0</b></div>
+                <div class="mini-stat">Мій рівень: <b id="user-level">1</b></div>
+            </div>
+            <div class="sidebar-box">
+                <h4>ЗАРАЗ ГРАЮТЬ</h4>
+                <div id="dynamic-users"></div>
+            </div>
+        </aside>
+
+        <section class="content-area">
+            <div id="page-home" class="page active">
+                <div class="featured-banner">
+                    <div class="banner-info">
+                        <span class="tag">РЕКОМЕНДОВАНО</span>
+                        <h1>Cyber Drift 2026</h1>
+                        <div class="banner-footer">
+                            <span class="price-tag">-45% | 240₴</span>
+                            <button class="btn-buy" onclick="buyGame('Cyber Drift 2026', 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600', '12.4K', 240)">Купити зараз</button>
+                        </div>
+                    </div>
+                </div>
+                <h2 class="title-line" id="main-title">ТРЕНДИ ТИЖНЯ</h2>
+                <div class="games-grid" id="main-games"></div>
+            </div>
+
+            <div id="page-category" class="page">
+                <h2 class="title-line" id="category-title">КАТЕГОРІЯ</h2>
+                <div class="games-grid" id="category-games"></div>
+            </div>
+
+            <div id="page-login" class="page">
+                <div class="login-container">
+                    <div class="login-box">
+                        <h2>Вхід у профіль</h2>
+                        <input type="text" placeholder="Логін або Email">
+                        <input type="password" placeholder="Пароль">
+                        <button class="btn-neon">УВІЙТИ</button>
+                    </div>
+                    <div class="qr-box">
+                        <h3>Вхід через QR</h3>
+                        <div class="qr-code">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=GameProfiLogin" alt="QR Code">
+                        </div>
+                        <p>Скануй та грай</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="page-library" class="page">
+                <h2 class="title-line">МОЯ БІБЛІОТЕКА</h2>
+                <div class="games-grid" id="library-games"></div>
+            </div>
+
+            <div id="page-stats" class="page">
+                <h2 class="title-line">МОЇ ТРОФЕЇ ТА ДОСЯГНЕННЯ</h2>
+                <div class="stats-grid" id="trophies-list"></div>
+            </div>
+
+            <div id="page-details" class="page">
+                <button class="btn-neon" onclick="showPage('home')" style="margin-bottom: 20px;">← НАЗАД ДО МАГАЗИНУ</button>
+                <div id="game-details-content"></div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const btn = document.getElementById('burgerBtn');
+            menu.classList.toggle('open');
+            btn.classList.toggle('open');
+        }
+        function closeMobileMenu() {
+            document.getElementById('mobileMenu').classList.remove('open');
+            document.getElementById('burgerBtn').classList.remove('open');
+        }
+        function mobileSearchGames() {
+            const q = document.getElementById('mobileSearch').value;
+            document.getElementById('gameSearch').value = q;
+            searchGames();
+            closeMobileMenu();
+            showPage('home');
+        }
+        // Синхронізація балансу в мобільному меню
+        const _origBuy = window.buyGame;
+        document.addEventListener('DOMContentLoaded', () => {
+            const mb = document.getElementById('mobile-balance');
+            if (mb) mb.innerText = document.getElementById('wallet-balance').innerText;
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAMEPROFI | Вхід</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-page-wrapper {
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        .login-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid var(--glass);
+            max-width: 700px;
+            width: 100%;
+        }
+        .login-box {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            border-right: 1px solid var(--glass);
+            padding-right: 30px;
+        }
+        .login-box h2 { margin-bottom: 10px; }
+        .login-box input {
+            background: var(--bg-main);
+            border: 1px solid var(--glass);
+            padding: 12px;
+            color: #fff;
+            border-radius: 6px;
+            outline: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        .login-box input:focus { border-color: var(--accent); }
+        .qr-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .qr-code {
+            background: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 13px;
+            text-align: center;
+            width: 100%;
+        }
+        .back-link:hover { text-shadow: 0 0 10px var(--accent); }
+        .login-title-block {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .login-title-block h1 {
+            font-size: 28px;
+            color: var(--accent);
+            letter-spacing: 2px;
+        }
+        .login-title-block p {
+            color: #8b949e;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-flex">
+            <div class="logo-area" onclick="window.location.href='index.html'">
+                <div class="logo-icon">G</div>
+                <span>GAMEPROFI</span>
+            </div>
+
+            <nav class="nav-menu">
+                <a onclick="window.location.href='index.html'">Магазин</a>
+                <a onclick="window.location.href='library.html'">Бібліотека</a>
+                <a onclick="window.location.href='index.html'">Трофеї</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="btn-login" onclick="window.location.href='index.html'">← НАЗАД</button>
+                <button class="btn-neon" onclick="alert('Завантаження...')">DOWNLOAD</button>
+                <button class="burger-btn" id="burgerBtn" onclick="toggleMobileMenu()" aria-label="Меню">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a onclick="window.location.href='index.html'">🏪 Магазин</a>
+        <a onclick="window.location.href='library.html'">📚 Бібліотека</a>
+        <a onclick="window.location.href='index.html'">🏆 Трофеї</a>
+        <div class="mobile-actions">
+            <button class="btn-neon" onclick="window.location.href='index.html'">← НАЗАД</button>
+        </div>
+    </div>
+
+    <div class="login-page-wrapper">
+        <div style="width: 100%; max-width: 700px;">
+            <div class="login-title-block">
+                <h1>ВХІД У ПРОФІЛЬ</h1>
+                <p>Введіть дані або відскануйте QR-код</p>
+            </div>
+
+            <div class="login-container">
+                <div class="login-box">
+                    <h2>Авторизація</h2>
+                    <input type="text" placeholder="Логін або Email">
+                    <input type="password" placeholder="Пароль">
+                    <button class="btn-neon" onclick="handleLogin()">УВІЙТИ</button>
+                    <a href="#" style="color:#8b949e; font-size:13px; text-align:center;">Забули пароль?</a>
+                </div>
+                <div class="qr-box">
+                    <h3>Вхід через QR</h3>
+                    <div class="qr-code">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=GameProfiLogin" alt="QR Code">
+                    </div>
+                    <p>Скануй та грай</p>
+                </div>
+            </div>
+
+            <a href="index.html" class="back-link">← Повернутися до магазину</a>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin() {
+            alert('Вхід виконано! Ласкаво просимо!');
+            window.location.href = 'index.html';
+        }
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('open');
+            document.getElementById('burgerBtn').classList.toggle('open');
+        }
+    </script>
+</body>
+</html>
